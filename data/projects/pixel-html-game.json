@@ -1,0 +1,29 @@
+{
+  "id": "pixel-html-game",
+  "name": "GAME (HTML Pixel Art)",
+  "tagline": "Pixel art game built with HTML",
+  "avatar": "assets/avatars/pixel-html-game.png",
+  "accent": "#22d3ee",
+  "status": "pending_on_me",
+  "pending_on_me": {
+    "is_pending": true,
+    "action_needed": "Push initial HTML game files or update project status from Antigravity",
+    "since": "2025-12-04",
+    "priority": "medium"
+  },
+  "summary": "Public GitHub repository initialized for a browser-based pixel art game; awaiting first code commit.",
+  "links": [
+    {
+      "label": "GitHub Repo",
+      "url": "https://github.com/RobJay424/GAME"
+    }
+  ],
+  "history": [
+    {
+      "date": "2025-12-04",
+      "title": "Repository initialized",
+      "note": "Created public GitHub repo RobJay424/GAME with description 'pixel art game using HTML' (no commits pushed yet)."
+    }
+  ],
+  "updated_at": "2025-12-04T22:43:31Z"
+}

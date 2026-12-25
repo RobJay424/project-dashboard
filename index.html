@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigravity Project Dashboard — 32-Bit Quest Board</title>
+  <meta name="description" content="Retro-modern 32-bit pixel-art project status dashboard with Pending on You alerts, brief histories, and Gemini morning briefing bridge.">
+  <link rel="icon" type="image/png" href="assets/avatars/project-dashboard.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ag-dashboard-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="pixel-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header & Command Bar -->
+    <header class="hero-header pixel-panel">
+      <div class="hero-brand">
+        <div class="logo-frame">
+          <img src="assets/avatars/project-dashboard.png" alt="Project Dashboard mascot" class="pixel-art logo-sprite" width="48" height="48">
+        </div>
+        <div class="hero-title-group">
+          <p class="eyebrow">ANTIGRAVITY // QUEST BOARD</p>
+          <h1>Project Dashboard</h1>
+          <p class="subtitle">32-bit status hub &amp; morning briefing feed for Gemini</p>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="stat-chips" id="stat-chips" aria-label="Project counts">
+          <span class="stat-chip stat-pending"><span class="chip-dot"></span><strong id="stat-pending-val">0</strong> Pending</span>
+          <span class="stat-chip stat-active"><span class="chip-dot"></span><strong id="stat-active-val">0</strong> Active</span>
+          <span class="stat-chip stat-total"><strong id="stat-total-val">0</strong> Total</span>
+        </div>
+
+        <div class="command-bar">
+          <button type="button" class="btn btn-primary" id="copy-gemini-btn" title="Copy ready-to-use Gemini morning update prompt">
+            <span class="btn-icon" aria-hidden="true">✦</span>
+            <span>Copy Gemini Prompt</span>
+          </button>
+          <a class="btn btn-secondary" href="briefing.md" target="_blank" rel="noopener">
+            <span class="btn-icon" aria-hidden="true">▤</span>
+            <span>Briefing (.md)</span>
+          </a>
+          <button type="button" class="btn btn-secondary" id="sprite-box-btn" aria-haspopup="dialog" aria-controls="sprite-modal">
+            <span class="btn-icon" aria-hidden="true">◈</span>
+            <span>Sprite Box</span>
+          </button>
+          <button type="button" class="btn btn-icon-only" id="theme-toggle" aria-label="Switch color theme" title="Toggle Dark Arcade / Cozy Daylight">
+            <span id="theme-icon" aria-hidden="true">☀</span>
+          </button>
+        </div>
+
+        <p class="last-updated" id="last-updated">Syncing quest log…</p>
+      </div>
+    </header>
+
+    <main>
+      <!-- Pending on You Spotlight -->
+      <section class="spotlight-panel pixel-panel" id="pending-spotlight" aria-labelledby="spotlight-heading" hidden>
+        <div class="spotlight-header">
+          <div class="spotlight-title-wrap">
+            <span class="alert-badge pixel-font">!</span>
+            <div>
+              <h2 id="spotlight-heading">Pending on You</h2>
+              <p class="spotlight-sub">These quests are waiting on your input or next move</p>
+            </div>
+          </div>
+          <span class="spotlight-count pixel-font" id="spotlight-count">0 WAITING</span>
+        </div>
+        <div class="spotlight-list" id="spotlight-list"></div>
+      </section>
+
+      <!-- Pixel Party Roster -->
+      <section class="roster-section" aria-labelledby="roster-heading">
+        <div class="section-label-row">
+          <h2 id="roster-heading" class="section-mini-title pixel-font">PARTY ROSTER</h2>
+          <span class="section-mini-hint">Click any mascot to jump to its quest card</span>
+        </div>
+        <div class="roster-strip" id="party-roster" role="list"></div>
+      </section>
+
+      <!-- Filters, Search & Sort -->
+      <section class="controls-bar pixel-panel" aria-label="Filter and search projects">
+        <div class="filter-pills" id="filter-pills" role="group" aria-label="Status filters"></div>
+
+        <div class="controls-right">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input type="search" id="search-input" placeholder="Search projects or history…" aria-label="Search projects or history" autocomplete="off">
+          </div>
+          <label class="sort-wrap" for="sort-select">
+            <span class="sr-only">Sort projects</span>
+            <select id="sort-select" aria-label="Sort projects">
+              <option value="priority">Sort: Priority / Pending</option>
+              <option value="updated">Sort: Recently Updated</option>
+              <option value="name">Sort: Alphabetical</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- Project Cards Grid -->
+      <section class="projects-section" aria-label="Projects">
+        <div class="projects-grid" id="projects-grid"></div>
+        <div class="empty-state pixel-panel" id="empty-state" hidden>
+          <img src="assets/avatars/gallery/wizard-cat.png" alt="" class="pixel-art empty-sprite" width="64" height="64">
+          <h3>No matching quests found</h3>
+          <p>Try clearing your search or switching status filters.</p>
+          <button type="button" class="btn btn-secondary" id="reset-filters-btn">Show All Projects</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        Antigravity Project Dashboard · Hosted on GitHub Pages ·
+        <a href="briefing.md" target="_blank" rel="noopener">Static Briefing (.md)</a> ·
+        <a href="https://github.com/RobJay424/project-dashboard" target="_blank" rel="noopener">Source Repo</a>
+      </p>
+      <p class="footer-note">Say “update the project dashboard” in any Antigravity chat to log progress &amp; sync Gemini’s morning doc.</p>
+    </footer>
+  </div>
+
+  <!-- Sprite Box Gallery Modal -->
+  <div class="modal-backdrop" id="sprite-modal" role="dialog" aria-modal="true" aria-labelledby="sprite-modal-title" hidden>
+    <div class="modal-panel pixel-panel">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">32×32 TRANSPARENT PNG PACK</p>
+          <h2 id="sprite-modal-title">Sprite Box</h2>
+          <p class="modal-sub">Click any pixel avatar to copy its repo path for a new project JSON.</p>
+        </div>
+        <button type="button" class="btn btn-icon-only" id="close-sprite-modal" aria-label="Close Sprite Box">✕</button>
+      </div>
+      <div class="sprite-grid" id="sprite-grid"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- BUILD:DATA_START -->
+  <script>
+    window.__DASHBOARD_MANIFEST__ = {"schema_version":"1.0","title":"Antigravity Project Dashboard","dashboard_url":"https://robjay424.github.io/project-dashboard/","briefing_url":"https://robjay424.github.io/project-dashboard/briefing.md","repo_url":"https://github.com/RobJay424/project-dashboard","generated_at":"2026-12-25T23:37:59Z","counts":{"total":3,"pending_on_me":2,"active":0,"blocked":0,"paused":1,"done":0},"projects":[{"id":"project-dashboard","name":"Project Dashboard","tagline":"32-bit pixel hub & Gemini morning briefing bridge","avatar":"assets/avatars/project-dashboard.png","accent":"#8b5cf6","status":"pending_on_me","status_label":"Pending on Me","pending_on_me":{"is_pending":true,"action_needed":"Add your active Antigravity projects and paste the morning prompt into Gemini","since":"2026-12-25","priority":"high","days_pending":0},"summary":"GitHub Pages dashboard, 32-bit avatar pack, Antigravity update skill, and synced Google Doc bridge are live and ready for your projects.","links":[{"label":"GitHub Repo","url":"https://github.com/RobJay424/project-dashboard"},{"label":"Briefing (.md)","url":"https://robjay424.github.io/project-dashboard/briefing.md"}],"history":[{"date":"2026-12-25","title":"Initial dashboard launched","note":"Created retro-modern 32-bit pixel dashboard, 6 custom avatars, build pipeline, Google Doc sync helper, and reusable update-project-dashboard skill."}],"updated_at":"2026-12-25T23:20:00Z","updated_date":"2026-12-25"},{"id":"pixel-html-game","name":"GAME (HTML Pixel Art)","tagline":"Pixel art game built with HTML","avatar":"assets/avatars/pixel-html-game.png","accent":"#22d3ee","status":"pending_on_me","status_label":"Pending on Me","pending_on_me":{"is_pending":true,"action_needed":"Push initial HTML game files or update project status from Antigravity","since":"2025-12-04","priority":"medium","days_pending":386},"summary":"Public GitHub repository initialized for a browser-based pixel art game; awaiting first code commit.","links":[{"label":"GitHub Repo","url":"https://github.com/RobJay424/GAME"}],"history":[{"date":"2025-12-04","title":"Repository initialized","note":"Created public GitHub repo RobJay424/GAME with description 'pixel art game using HTML' (no commits pushed yet)."}],"updated_at":"2025-12-04T22:43:31Z","updated_date":"2025-12-04"},{"id":"shutterbug-website","name":"Shutter Bug Website","tagline":"Web front-end for the Shutter Bug custom GPT","avatar":"assets/avatars/shutterbug-website.png","accent":"#f59e0b","status":"paused","status_label":"Paused","pending_on_me":{"is_pending":false,"action_needed":"","since":null,"priority":"low","days_pending":null},"summary":"Static HTML/CSS/JS site for the Shutter Bug custom GPT. Dormant since initial build in Jan 2024.","links":[{"label":"GitHub Repo","url":"https://github.com/RobJay424/ShutterBug-Website"}],"history":[{"date":"2024-01-06","title":"Added README.md","note":"Committed repository README documentation for the Shutter Bug custom GPT website."},{"date":"2024-01-06","title":"Added styles.css & script.js","note":"Committed initial CSS styling and JavaScript interactivity files."}],"updated_at":"2024-01-06T05:46:39Z","updated_date":"2024-01-06"}],"avatar_gallery":[{"id":"rocket-pup","name":"Rocket Pup","path":"assets/avatars/gallery/rocket-pup.png","category":"gallery"},{"id":"shield-pal","name":"Shield Pal","path":"assets/avatars/gallery/shield-pal.png","category":"gallery"},{"id":"wizard-cat","name":"Wizard Cat","path":"assets/avatars/gallery/wizard-cat.png","category":"gallery"},{"id":"pixel-html-game","name":"Pixel Html Game","path":"assets/avatars/pixel-html-game.png","category":"active"},{"id":"project-dashboard","name":"Project Dashboard","path":"assets/avatars/project-dashboard.png","category":"active"},{"id":"shutterbug-website","name":"Shutterbug Website","path":"assets/avatars/shutterbug-website.png","category":"active"}]};
+  </script>
+<!-- BUILD:DATA_END -->
+
+  <!-- BUILD:NOSCRIPT_START -->
+  <noscript>
+    <section class="noscript-briefing"><h2>Antigravity Project Briefing (2026-12-25)</h2><p>Enable JavaScript for the interactive 32-bit pixel dashboard, or read <a href="briefing.md">briefing.md</a>.</p><h3>Pending on You</h3><ul><li><strong>[HIGH] Project Dashboard:</strong> Add your active Antigravity projects and paste the morning prompt into Gemini</li><li><strong>[MEDIUM] GAME (HTML Pixel Art):</strong> Push initial HTML game files or update project status from Antigravity</li></ul><article><h3>Project Dashboard (Pending on Me)</h3><p>GitHub Pages dashboard, 32-bit avatar pack, Antigravity update skill, and synced Google Doc bridge are live and ready for your projects.</p><ul><li><strong>2026-12-25 — Initial dashboard launched:</strong> Created retro-modern 32-bit pixel dashboard, 6 custom avatars, build pipeline, Google Doc sync helper, and reusable update-project-dashboard skill.</li></ul></article><article><h3>GAME (HTML Pixel Art) (Pending on Me)</h3><p>Public GitHub repository initialized for a browser-based pixel art game; awaiting first code commit.</p><ul><li><strong>2025-12-04 — Repository initialized:</strong> Created public GitHub repo RobJay424/GAME with description &#x27;pixel art game using HTML&#x27; (no commits pushed yet).</li></ul></article><article><h3>Shutter Bug Website (Paused)</h3><p>Static HTML/CSS/JS site for the Shutter Bug custom GPT. Dormant since initial build in Jan 2024.</p><ul><li><strong>2024-01-06 — Added README.md:</strong> Committed repository README documentation for the Shutter Bug custom GPT website.</li><li><strong>2024-01-06 — Added styles.css &amp; script.js:</strong> Committed initial CSS styling and JavaScript interactivity files.</li></ul></article></section>
+  </noscript>
+<!-- BUILD:NOSCRIPT_END -->
+
+  <script src="app.js" defer></script>
+</body>
+</html>

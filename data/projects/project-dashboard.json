@@ -1,0 +1,33 @@
+{
+  "id": "project-dashboard",
+  "name": "Project Dashboard",
+  "tagline": "32-bit pixel hub & Gemini morning briefing bridge",
+  "avatar": "assets/avatars/project-dashboard.png",
+  "accent": "#8b5cf6",
+  "status": "pending_on_me",
+  "pending_on_me": {
+    "is_pending": true,
+    "action_needed": "Add your active Antigravity projects and paste the morning prompt into Gemini",
+    "since": "2026-12-25",
+    "priority": "high"
+  },
+  "summary": "GitHub Pages dashboard, 32-bit avatar pack, Antigravity update skill, and synced Google Doc bridge are live and ready for your projects.",
+  "links": [
+    {
+      "label": "GitHub Repo",
+      "url": "https://github.com/RobJay424/project-dashboard"
+    },
+    {
+      "label": "Briefing (.md)",
+      "url": "https://robjay424.github.io/project-dashboard/briefing.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-25",
+      "title": "Initial dashboard launched",
+      "note": "Created retro-modern 32-bit pixel dashboard, 6 custom avatars, build pipeline, Google Doc sync helper, and reusable update-project-dashboard skill."
+    }
+  ],
+  "updated_at": "2026-12-25T23:20:00Z"
+}
