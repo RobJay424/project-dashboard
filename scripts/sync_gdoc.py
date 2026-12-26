@@ -216,14 +216,16 @@ def build_batch_ops(manifest: dict[str, Any]) -> list[dict[str, Any]]:
         pend = p.get("pending_on_me") or {}
         is_pending = bool(pend.get("is_pending"))
         pend_label = f"Yes ({pend.get('priority', 'low')})" if is_pending else "No"
-        links = p.get("links") or []
-        first_url = links[0]["url"] if links else ""
+        deep_url = f"{dashboard_url}#project={p['id']}"
+        status_label = p["status_label"]
+        if p.get("progress") is not None:
+            status_label = f"{status_label} ({p['progress']}%)"
         status_bg = STATUS_CELL_COLORS.get(p["status"], "#f1f3f4")
 
         table_data.append(
             [
                 p["name"],
-                p["status_label"],
+                status_label,
                 pend_label,
                 str(p.get("updated_date") or str(p.get("updated_at") or "")[:10]),
                 p["summary"],
@@ -231,7 +233,7 @@ def build_batch_ops(manifest: dict[str, Any]) -> list[dict[str, Any]]:
         )
         table_cell_colors.append(["", status_bg, "#fff2cc" if is_pending else "", "", ""])
         table_cell_bold.append([True, False, is_pending, False, False])
-        table_cell_urls.append([first_url, "", "", "", ""])
+        table_cell_urls.append([deep_url, "", "", "", ""])
 
     ops.append(
         {
