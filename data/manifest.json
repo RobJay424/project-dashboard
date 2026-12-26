@@ -1,10 +1,10 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.5",
   "title": "Antigravity Project Dashboard",
   "dashboard_url": "https://robjay424.github.io/project-dashboard/",
   "briefing_url": "https://robjay424.github.io/project-dashboard/briefing.md",
   "repo_url": "https://github.com/RobJay424/project-dashboard",
-  "generated_at": "2026-12-25T23:37:59Z",
+  "generated_at": "2026-12-26T01:14:47Z",
   "counts": {
     "total": 3,
     "pending_on_me": 2,
@@ -22,14 +22,20 @@
       "accent": "#8b5cf6",
       "status": "pending_on_me",
       "status_label": "Pending on Me",
+      "progress": 95,
+      "tags": [
+        "dashboard",
+        "github-pages",
+        "gemini"
+      ],
       "pending_on_me": {
         "is_pending": true,
         "action_needed": "Add your active Antigravity projects and paste the morning prompt into Gemini",
         "since": "2026-12-25",
         "priority": "high",
-        "days_pending": 0
+        "days_pending": 1
       },
-      "summary": "GitHub Pages dashboard, 32-bit avatar pack, Antigravity update skill, and synced Google Doc bridge are live and ready for your projects.",
+      "summary": "GitHub Pages dashboard, 9-sprite 32-bit avatar pack, New Quest builder, Activity Log view, and synced Google Doc bridge are live and ready for your projects.",
       "links": [
         {
           "label": "GitHub Repo",
@@ -42,13 +48,18 @@
       ],
       "history": [
         {
+          "date": "2026-12-26",
+          "title": "Upgraded to v1.5",
+          "note": "Added live browser pending-day counts, clickable stat chips, dynamic favicon badge, New Quest builder, Activity Log view, Morning Briefing modal, pixel progress bars, tags, deep links, keyboard shortcuts, optional chiptune SFX, and 3 new pixel sprites."
+        },
+        {
           "date": "2026-12-25",
           "title": "Initial dashboard launched",
           "note": "Created retro-modern 32-bit pixel dashboard, 6 custom avatars, build pipeline, Google Doc sync helper, and reusable update-project-dashboard skill."
         }
       ],
-      "updated_at": "2026-12-25T23:20:00Z",
-      "updated_date": "2026-12-25"
+      "updated_at": "2026-12-26T01:02:00Z",
+      "updated_date": "2026-12-26"
     },
     {
       "id": "pixel-html-game",
@@ -58,12 +69,18 @@
       "accent": "#22d3ee",
       "status": "pending_on_me",
       "status_label": "Pending on Me",
+      "progress": 10,
+      "tags": [
+        "game",
+        "html",
+        "pixel-art"
+      ],
       "pending_on_me": {
         "is_pending": true,
         "action_needed": "Push initial HTML game files or update project status from Antigravity",
         "since": "2025-12-04",
         "priority": "medium",
-        "days_pending": 386
+        "days_pending": 387
       },
       "summary": "Public GitHub repository initialized for a browser-based pixel art game; awaiting first code commit.",
       "links": [
@@ -90,6 +107,12 @@
       "accent": "#f59e0b",
       "status": "paused",
       "status_label": "Paused",
+      "progress": 75,
+      "tags": [
+        "website",
+        "custom-gpt",
+        "html"
+      ],
       "pending_on_me": {
         "is_pending": false,
         "action_needed": "",
@@ -120,42 +143,136 @@
       "updated_date": "2024-01-06"
     }
   ],
+  "activity_log": [
+    {
+      "date": "2026-12-26",
+      "title": "Upgraded to v1.5",
+      "note": "Added live browser pending-day counts, clickable stat chips, dynamic favicon badge, New Quest builder, Activity Log view, Morning Briefing modal, pixel progress bars, tags, deep links, keyboard shortcuts, optional chiptune SFX, and 3 new pixel sprites.",
+      "project_id": "project-dashboard",
+      "project_name": "Project Dashboard",
+      "project_avatar": "assets/avatars/project-dashboard.png",
+      "project_accent": "#8b5cf6",
+      "project_status": "pending_on_me"
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Initial dashboard launched",
+      "note": "Created retro-modern 32-bit pixel dashboard, 6 custom avatars, build pipeline, Google Doc sync helper, and reusable update-project-dashboard skill.",
+      "project_id": "project-dashboard",
+      "project_name": "Project Dashboard",
+      "project_avatar": "assets/avatars/project-dashboard.png",
+      "project_accent": "#8b5cf6",
+      "project_status": "pending_on_me"
+    },
+    {
+      "date": "2025-12-04",
+      "title": "Repository initialized",
+      "note": "Created public GitHub repo RobJay424/GAME with description 'pixel art game using HTML' (no commits pushed yet).",
+      "project_id": "pixel-html-game",
+      "project_name": "GAME (HTML Pixel Art)",
+      "project_avatar": "assets/avatars/pixel-html-game.png",
+      "project_accent": "#22d3ee",
+      "project_status": "pending_on_me"
+    },
+    {
+      "date": "2024-01-06",
+      "title": "Added README.md",
+      "note": "Committed repository README documentation for the Shutter Bug custom GPT website.",
+      "project_id": "shutterbug-website",
+      "project_name": "Shutter Bug Website",
+      "project_avatar": "assets/avatars/shutterbug-website.png",
+      "project_accent": "#f59e0b",
+      "project_status": "paused"
+    },
+    {
+      "date": "2024-01-06",
+      "title": "Added styles.css & script.js",
+      "note": "Committed initial CSS styling and JavaScript interactivity files.",
+      "project_id": "shutterbug-website",
+      "project_name": "Shutter Bug Website",
+      "project_avatar": "assets/avatars/shutterbug-website.png",
+      "project_accent": "#f59e0b",
+      "project_status": "paused"
+    }
+  ],
   "avatar_gallery": [
+    {
+      "id": "bonsai-bot",
+      "name": "Bonsai Bot",
+      "path": "assets/avatars/gallery/bonsai-bot.png",
+      "category": "gallery",
+      "in_use": false,
+      "used_by": []
+    },
+    {
+      "id": "coffee-mug",
+      "name": "Coffee Mug",
+      "path": "assets/avatars/gallery/coffee-mug.png",
+      "category": "gallery",
+      "in_use": false,
+      "used_by": []
+    },
+    {
+      "id": "potion-flask",
+      "name": "Potion Flask",
+      "path": "assets/avatars/gallery/potion-flask.png",
+      "category": "gallery",
+      "in_use": false,
+      "used_by": []
+    },
     {
       "id": "rocket-pup",
       "name": "Rocket Pup",
       "path": "assets/avatars/gallery/rocket-pup.png",
-      "category": "gallery"
+      "category": "gallery",
+      "in_use": false,
+      "used_by": []
     },
     {
       "id": "shield-pal",
       "name": "Shield Pal",
       "path": "assets/avatars/gallery/shield-pal.png",
-      "category": "gallery"
+      "category": "gallery",
+      "in_use": false,
+      "used_by": []
     },
     {
       "id": "wizard-cat",
       "name": "Wizard Cat",
       "path": "assets/avatars/gallery/wizard-cat.png",
-      "category": "gallery"
+      "category": "gallery",
+      "in_use": false,
+      "used_by": []
     },
     {
       "id": "pixel-html-game",
       "name": "Pixel Html Game",
       "path": "assets/avatars/pixel-html-game.png",
-      "category": "active"
+      "category": "active",
+      "in_use": true,
+      "used_by": [
+        "GAME (HTML Pixel Art)"
+      ]
     },
     {
       "id": "project-dashboard",
       "name": "Project Dashboard",
       "path": "assets/avatars/project-dashboard.png",
-      "category": "active"
+      "category": "active",
+      "in_use": true,
+      "used_by": [
+        "Project Dashboard"
+      ]
     },
     {
       "id": "shutterbug-website",
       "name": "Shutterbug Website",
       "path": "assets/avatars/shutterbug-website.png",
-      "category": "active"
+      "category": "active",
+      "in_use": true,
+      "used_by": [
+        "Shutter Bug Website"
+      ]
     }
   ]
 }

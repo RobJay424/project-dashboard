@@ -2,8 +2,10 @@
 """Build data/manifest.json, briefing.md, and inline snapshots inside index.html.
 
 Reads individual project JSON files from data/projects/*.json so independent
-projects never hit merge conflicts, scans assets/avatars/ for the sprite gallery,
-validates schema fields, computes summary stats & pending durations, and writes:
+projects never hit merge conflicts, scans assets/avatars/ for the sprite gallery
+with accurate `in_use` / `used_by` tracking, validates schema fields (including
+optional `progress` and `tags`), builds a unified cross-project `activity_log`,
+and writes:
   - data/manifest.json
   - briefing.md (zero-JS Markdown digest for Gemini / web-fetching agents)
   - BUILD:DATA and BUILD:NOSCRIPT blocks inside index.html
@@ -64,20 +66,52 @@ def pretty_sprite_name(stem: str) -> str:
     return " ".join(part.capitalize() for part in re.split(r"[-_]+", stem) if part)
 
 
-def scan_avatar_gallery() -> list[dict[str, str]]:
-    gallery: list[dict[str, str]] = []
+def parse_progress(value: Any) -> int | None:
+    if value is None or value == "":
+        return None
+    try:
+        num = int(round(float(value)))
+    except (TypeError, ValueError):
+        return None
+    return max(0, min(100, num))
+
+
+def parse_tags(value: Any) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    seen: set[str] = set()
+    cleaned: list[str] = []
+    for item in value:
+        tag = re.sub(r"\s+", "-", str(item).strip().lower().lstrip("#"))
+        tag = re.sub(r"[^a-z0-9\-_]", "", tag)
+        if tag and tag not in seen:
+            seen.add(tag)
+            cleaned.append(tag)
+    return cleaned
+
+
+def scan_avatar_gallery(projects: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    usage: dict[str, list[str]] = {}
+    for p in projects:
+        avatar_path = p["avatar"].lstrip("./")
+        usage.setdefault(avatar_path, []).append(p["name"])
+
+    gallery: list[dict[str, Any]] = []
     if not AVATARS_DIR.exists():
         return gallery
     pngs = sorted(AVATARS_DIR.rglob("*.png"))
     for path in pngs:
         rel = path.relative_to(REPO_ROOT).as_posix()
-        category = "gallery" if "gallery" in path.parts else "active"
+        used_by = usage.get(rel, [])
+        in_use = len(used_by) > 0
         gallery.append(
             {
                 "id": path.stem,
                 "name": pretty_sprite_name(path.stem),
                 "path": rel,
-                "category": category,
+                "category": "active" if in_use else "gallery",
+                "in_use": in_use,
+                "used_by": used_by,
             }
         )
     return gallery
@@ -109,7 +143,6 @@ def load_projects(today: date) -> list[dict[str, Any]]:
         if priority not in PRIORITY_ORDER:
             priority = "low"
 
-        # Sort history newest first
         history = list(data.get("history") or [])
         history.sort(key=lambda h: str(h.get("date") or ""), reverse=True)
 
@@ -121,6 +154,8 @@ def load_projects(today: date) -> list[dict[str, Any]]:
             "accent": str(data.get("accent") or "#8b5cf6"),
             "status": status,
             "status_label": STATUS_LABELS[status],
+            "progress": parse_progress(data.get("progress")),
+            "tags": parse_tags(data.get("tags")),
             "pending_on_me": {
                 "is_pending": is_pending,
                 "action_needed": str(pending.get("action_needed") or "").strip(),
@@ -142,13 +177,35 @@ def load_projects(today: date) -> list[dict[str, Any]]:
         status_rank = STATUS_ORDER.get(p["status"], 9)
         prio_rank = PRIORITY_ORDER.get(pend["priority"], 9) if pend["is_pending"] else 9
         oldest_since = pend["since"] or "9999-99-99"
-        # Negative ordinal for updated_at desc via string fallback
         upd = p["updated_at"]
         upd_inv = "".join(chr(255 - ord(c)) if ord(c) < 256 else c for c in upd.ljust(32))
         return (is_pend_rank, status_rank, prio_rank, oldest_since, upd_inv, p["name"].lower())
 
     projects.sort(key=sort_key)
     return projects
+
+
+def build_activity_log(projects: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    events: list[dict[str, Any]] = []
+    for p in projects:
+        for idx, h in enumerate(p.get("history") or []):
+            events.append(
+                {
+                    "date": str(h.get("date") or ""),
+                    "title": str(h.get("title") or "Update"),
+                    "note": str(h.get("note") or ""),
+                    "project_id": p["id"],
+                    "project_name": p["name"],
+                    "project_avatar": p["avatar"],
+                    "project_accent": p["accent"],
+                    "project_status": p["status"],
+                    "_seq": -idx,
+                }
+            )
+    events.sort(key=lambda e: (e["date"], e["_seq"]), reverse=True)
+    for e in events:
+        e.pop("_seq", None)
+    return events
 
 
 def compute_counts(projects: list[dict[str, Any]]) -> dict[str, int]:
@@ -217,28 +274,34 @@ def render_briefing_md(manifest: dict[str, Any]) -> str:
             "",
             "## Project Overview",
             "",
-            "| Project | Status | Pending on Me | Last Updated | Summary |",
-            "| --- | --- | --- | --- | --- |",
+            "| Project | Status | Progress | Pending on Me | Last Updated | Summary |",
+            "| --- | --- | --- | --- | --- | --- |",
         ]
     )
 
     for p in manifest["projects"]:
         pend = p["pending_on_me"]
         pend_col = f"Yes ({pend['priority']}) — {pend['action_needed']}" if pend["is_pending"] else "No"
+        prog_col = f"{p['progress']}%" if p.get("progress") is not None else "—"
+        deep_url = f"{DASHBOARD_URL}#project={p['id']}"
         safe_summary = p["summary"].replace("|", "\\|")
         safe_pend = pend_col.replace("|", "\\|")
         lines.append(
-            f"| **{p['name']}** | {p['status_label']} | {safe_pend} | {p['updated_date']} | {safe_summary} |"
+            f"| **[{p['name']}]({deep_url})** | {p['status_label']} | {prog_col} | {safe_pend} | {p['updated_date']} | {safe_summary} |"
         )
 
     lines.extend(["", "## Brief Project Histories", ""])
     for p in manifest["projects"]:
-        lines.append(f"### {p['name']} ({p['status_label']})")
+        prog_suffix = f" · {p['progress']}%" if p.get("progress") is not None else ""
+        lines.append(f"### {p['name']} ({p['status_label']}{prog_suffix})")
         if p["tagline"]:
             lines.append(f"*{p['tagline']}*")
+        if p.get("tags"):
+            lines.append("Tags: " + ", ".join(f"`#{t}`" for t in p["tags"]))
         lines.append("")
         lines.append(p["summary"])
         lines.append("")
+        lines.append(f"- Link — [Open on Dashboard]({DASHBOARD_URL}#project={p['id']})")
         for link in p["links"]:
             lines.append(f"- Link — [{link['label']}]({link['url']})")
         for entry in p["history"][:5]:
@@ -265,8 +328,9 @@ def render_noscript_html(manifest: dict[str, Any]) -> str:
             f"<li><strong>{html.escape(str(h['date']))} — {html.escape(str(h['title']))}:</strong> {html.escape(str(h['note']))}</li>"
             for h in p["history"][:5]
         )
+        prog_txt = f" · {p['progress']}%" if p.get("progress") is not None else ""
         project_cards.append(
-            f"<article><h3>{html.escape(p['name'])} ({html.escape(p['status_label'])})</h3>"
+            f"<article><h3>{html.escape(p['name'])} ({html.escape(p['status_label'])}{html.escape(prog_txt)})</h3>"
             f"<p>{html.escape(p['summary'])}</p><ul>{hist_html}</ul></article>"
         )
 
@@ -297,10 +361,11 @@ def main() -> None:
     today = now_utc.date()
     projects = load_projects(today)
     counts = compute_counts(projects)
-    avatar_gallery = scan_avatar_gallery()
+    avatar_gallery = scan_avatar_gallery(projects)
+    activity_log = build_activity_log(projects)
 
     manifest: dict[str, Any] = {
-        "schema_version": "1.0",
+        "schema_version": "1.5",
         "title": "Antigravity Project Dashboard",
         "dashboard_url": DASHBOARD_URL,
         "briefing_url": BRIEFING_URL,
@@ -308,12 +373,16 @@ def main() -> None:
         "generated_at": now_utc.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "counts": counts,
         "projects": projects,
+        "activity_log": activity_log,
         "avatar_gallery": avatar_gallery,
     }
 
     MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {MANIFEST_PATH.relative_to(REPO_ROOT)} ({counts['total']} projects, {len(avatar_gallery)} sprites)")
+    print(
+        f"Wrote {MANIFEST_PATH.relative_to(REPO_ROOT)} "
+        f"({counts['total']} projects, {len(activity_log)} log entries, {len(avatar_gallery)} sprites)"
+    )
 
     briefing = render_briefing_md(manifest)
     BRIEFING_PATH.write_text(briefing, encoding="utf-8")
@@ -321,7 +390,6 @@ def main() -> None:
 
     if INDEX_PATH.exists():
         html_text = INDEX_PATH.read_text(encoding="utf-8")
-        # Escape </script> safely inside embedded JSON
         json_blob = json.dumps(manifest, separators=(",", ":")).replace("</", "<\\/")
         data_block = f"  <script>\n    window.__DASHBOARD_MANIFEST__ = {json_blob};\n  </script>"
         noscript_block = f"  <noscript>\n    {render_noscript_html(manifest)}\n  </noscript>"

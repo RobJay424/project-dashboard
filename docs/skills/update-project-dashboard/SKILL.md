@@ -27,9 +27,11 @@ One JSON file lives per project under `data/projects/`:
   "id": "my-project",
   "name": "My Project",
   "tagline": "Short one-line subtitle",
-  "avatar": "assets/avatars/gallery/wizard-cat.png",
+  "avatar": "assets/avatars/gallery/coffee-mug.png",
   "accent": "#8b5cf6",
   "status": "pending_on_me",
+  "progress": 40,
+  "tags": ["automation", "python"],
   "pending_on_me": {
     "is_pending": true,
     "action_needed": "Exact decision, review, or input needed from user",
@@ -53,16 +55,22 @@ One JSON file lives per project under `data/projects/`:
 
 - Valid `status` values: `pending_on_me`, `active`, `blocked`, `paused`, `done`.
 - Valid `priority` values: `high`, `medium`, `low`.
+- Optional fields: `progress` (integer `0–100`) and `tags` (lowercase string array).
 - Append new milestones to `history` with today's ISO date (`YYYY-MM-DD`) and update `updated_at` (ISO 8601 UTC).
 - When `pending_on_me.is_pending` becomes `false`, clear `action_needed` to `""` and `since` to `null`.
 
-### Choosing a 32×32 Pixel Avatar
+### Choosing a 32×32 Pixel Avatar (9-Sprite Pack)
 
-Existing sprites:
-- In use: `assets/avatars/project-dashboard.png`, `assets/avatars/pixel-html-game.png`, `assets/avatars/shutterbug-website.png`
-- Ready in gallery: `assets/avatars/gallery/wizard-cat.png`, `assets/avatars/gallery/rocket-pup.png`, `assets/avatars/gallery/shield-pal.png`
+- Currently in use: `assets/avatars/project-dashboard.png`, `assets/avatars/pixel-html-game.png`, `assets/avatars/shutterbug-website.png`
+- Ready in gallery:
+  - `assets/avatars/gallery/wizard-cat.png`
+  - `assets/avatars/gallery/rocket-pup.png`
+  - `assets/avatars/gallery/shield-pal.png`
+  - `assets/avatars/gallery/coffee-mug.png`
+  - `assets/avatars/gallery/potion-flask.png`
+  - `assets/avatars/gallery/bonsai-bot.png`
 
-To add a brand-new 32×32 transparent avatar:
+To add a brand-new 32×32 transparent avatar from a sprite image:
 ```bash
 python3 scripts/pixelize_avatars.py --input /path/to/raw.png --output assets/avatars/<slug>.png
 ```
@@ -73,7 +81,7 @@ python3 scripts/pixelize_avatars.py --input /path/to/raw.png --output assets/ava
 python3 scripts/build.py
 ```
 
-This regenerates `data/manifest.json`, `briefing.md`, and the inline snapshots inside `index.html`.
+This regenerates `data/manifest.json` (including `activity_log` and accurate sprite `in_use`/`used_by` tracking), `briefing.md`, and the inline snapshots inside `index.html`.
 
 ## 4. Commit, Push, PR & Merge
 

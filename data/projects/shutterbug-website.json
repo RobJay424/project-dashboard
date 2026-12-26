@@ -5,6 +5,8 @@
   "avatar": "assets/avatars/shutterbug-website.png",
   "accent": "#f59e0b",
   "status": "paused",
+  "progress": 75,
+  "tags": ["website", "custom-gpt", "html"],
   "pending_on_me": {
     "is_pending": false,
     "action_needed": "",

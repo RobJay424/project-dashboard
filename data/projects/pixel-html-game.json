@@ -5,6 +5,8 @@
   "avatar": "assets/avatars/pixel-html-game.png",
   "accent": "#22d3ee",
   "status": "pending_on_me",
+  "progress": 10,
+  "tags": ["game", "html", "pixel-art"],
   "pending_on_me": {
     "is_pending": true,
     "action_needed": "Push initial HTML game files or update project status from Antigravity",
