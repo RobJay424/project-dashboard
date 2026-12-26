@@ -59,9 +59,9 @@ One JSON file lives per project under `data/projects/`:
 - Append new milestones to `history` with today's ISO date (`YYYY-MM-DD`) and update `updated_at` (ISO 8601 UTC).
 - When `pending_on_me.is_pending` becomes `false`, clear `action_needed` to `""` and `since` to `null`.
 
-### Choosing a 32×32 Pixel Avatar (9-Sprite Pack)
+### Choosing a 32×32 Pixel Avatar (10-Sprite Pack)
 
-- Currently in use: `assets/avatars/project-dashboard.png`
+- Currently in use: `assets/avatars/project-dashboard.png`, `assets/avatars/blazing-rust.png`
 - Ready in gallery:
   - `assets/avatars/gallery/slime-knight.png`
   - `assets/avatars/gallery/retro-camera.png`
