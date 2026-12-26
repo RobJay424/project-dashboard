@@ -1,31 +1,53 @@
 {
   "id": "blazing-rust",
-  "name": "Gurren Lagann — Blazing Rust",
-  "tagline": "High-spirit mecha game project",
+  "name": "DRILLHAVEN (Blazing Rust)",
+  "tagline": "Gurren Lagann-inspired UE5 pocket-mech brawler & cozy scrap-haven builder",
   "avatar": "assets/avatars/blazing-rust.png",
   "accent": "#ef4444",
   "status": "pending_on_me",
   "progress": 15,
-  "tags": ["game", "blazing-rust", "mecha"],
+  "tags": ["ue5", "cpp", "game", "mecha", "drillhaven"],
   "pending_on_me": {
     "is_pending": true,
-    "action_needed": "Grant Antigravity GitHub app access to the Blazing Rust repo (or share/push the repo URL) to sync commit history",
-    "since": "2026-12-25",
+    "action_needed": "Pull RobJay424/DrillHaven into local UE 5.9 project, update DrillHaven.Build.cs, build DrillHavenEditor, and configure Asset Manager (README_SETUP.md)",
+    "since": "2026-12-26",
     "priority": "high"
   },
-  "summary": "New Gurren Lagann-inspired game started Dec 25, 2026. Added to the dashboard and morning briefing; awaiting GitHub repository link or app access to pull code commits.",
-  "links": [],
+  "summary": "Third-person pocket-mech action-brawler and cozy scrap-haven settlement builder in UE5 (Blueprints-first + C++ foundation). Milestone 0 C++ starter pack (Core, Data, Haven, Combat), GDD, UE5 roadmap, and concept art lookbook are pushed on GitHub.",
+  "links": [
+    {
+      "label": "GitHub Repo",
+      "url": "https://github.com/RobJay424/DrillHaven"
+    },
+    {
+      "label": "Milestone 0 Setup",
+      "url": "https://github.com/RobJay424/DrillHaven/blob/main/README_SETUP.md"
+    },
+    {
+      "label": "Game Design Doc",
+      "url": "https://github.com/RobJay424/DrillHaven/blob/main/docs/game_design_document.md"
+    },
+    {
+      "label": "Concept Lookbook",
+      "url": "https://github.com/RobJay424/DrillHaven/blob/main/docs/concept_art_lookbook.md"
+    }
+  ],
   "history": [
     {
       "date": "2026-12-26",
-      "title": "Added to dashboard & morning briefing",
-      "note": "Added Gurren Lagann — Blazing Rust with a custom 32-bit mecha-drill mascot and synced to the Gemini morning status doc."
+      "title": "Linked public DrillHaven repo to dashboard",
+      "note": "Connected RobJay424/DrillHaven (public) with Milestone 0 setup checklist, GDD, UE5 architecture roadmap, and concept art lookbook links."
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Milestone 0 C++ starter pack pushed (4f7b392)",
+      "note": "Initial commit with Core (DrillHavenTags, SpiralSaveGame, HavenManagerSubsystem), Data (5 PrimaryDataAssets), Haven (HavenGridSubsystem), Combat (SpiralComponent, HealthPostureComponent), GDD, and lookbook."
     },
     {
       "date": "2026-12-25",
       "title": "Project started",
-      "note": "Kicked off the Gurren Lagann — Blazing Rust game project in Antigravity."
+      "note": "Kicked off the Gurren Lagann-inspired Blazing Rust / DRILLHAVEN game project in Antigravity."
     }
   ],
-  "updated_at": "2026-12-26T21:26:00Z"
+  "updated_at": "2026-12-26T22:29:00Z"
 }
