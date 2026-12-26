@@ -99,7 +99,8 @@ def build_batch_ops(manifest: dict[str, Any]) -> list[dict[str, Any]]:
             "runs": [
                 normal_run(f"Updated: {gen_date}", font_size=10, text_color=MUTED_COLOR, bold=True),
                 normal_run(
-                    f"  •  {counts.get('total', 0)} projects ({counts.get('pending_on_me', 0)} pending on you, "
+                    f"  •  {counts.get('total', 0)} {'project' if counts.get('total', 0) == 1 else 'projects'} "
+                    f"({counts.get('pending_on_me', 0)} pending on you, "
                     f"{counts.get('active', 0)} active)  •  ",
                     font_size=10,
                     text_color=MUTED_COLOR,

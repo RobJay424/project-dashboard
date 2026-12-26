@@ -1,0 +1,31 @@
+{
+  "id": "blazing-rust",
+  "name": "Gurren Lagann — Blazing Rust",
+  "tagline": "High-spirit mecha game project",
+  "avatar": "assets/avatars/blazing-rust.png",
+  "accent": "#ef4444",
+  "status": "pending_on_me",
+  "progress": 15,
+  "tags": ["game", "blazing-rust", "mecha"],
+  "pending_on_me": {
+    "is_pending": true,
+    "action_needed": "Grant Antigravity GitHub app access to the Blazing Rust repo (or share/push the repo URL) to sync commit history",
+    "since": "2026-12-25",
+    "priority": "high"
+  },
+  "summary": "New Gurren Lagann-inspired game started Dec 25, 2026. Added to the dashboard and morning briefing; awaiting GitHub repository link or app access to pull code commits.",
+  "links": [],
+  "history": [
+    {
+      "date": "2026-12-26",
+      "title": "Added to dashboard & morning briefing",
+      "note": "Added Gurren Lagann — Blazing Rust with a custom 32-bit mecha-drill mascot and synced to the Gemini morning status doc."
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Project started",
+      "note": "Kicked off the Gurren Lagann — Blazing Rust game project in Antigravity."
+    }
+  ],
+  "updated_at": "2026-12-26T21:26:00Z"
+}

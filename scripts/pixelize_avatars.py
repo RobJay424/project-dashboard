@@ -512,6 +512,67 @@ def run_batch(artifact_dir: Path, repo_root: Path, contact_sheet: Path | None) -
         print(f"Contact sheet written -> {contact_sheet}")
 
 
+def craft_blazing_rust(out_path: Path) -> Image.Image:
+    """Hand-craft a cute 32x32 Gurren Lagann-inspired Blazing Rust mecha-drill mascot."""
+    palette: dict[str, tuple[int, int, int, int]] = {
+        ".": (0, 0, 0, 0),
+        "O": (24, 18, 38, 255),      # Closed dark navy outline
+        "Y": (254, 240, 138, 255),   # Bright golden drill highlight
+        "y": (250, 204, 21, 255),    # Mid golden drill
+        "b": (180, 83, 9, 255),      # Bronze-rust spiral shadow
+        "f": (251, 146, 60, 255),    # Fiery orange highlight
+        "r": (239, 68, 68, 255),     # Bright blazing crimson
+        "R": (194, 65, 36, 255),     # Blazing rust-red armor
+        "d": (127, 29, 29, 255),     # Deep rust armor shadow
+        "v": (255, 87, 34, 255),     # Bright Kamina-style visor
+        "V": (220, 38, 38, 255),     # Crimson visor shade
+        "s": (255, 255, 255, 255),   # Crisp white glint / grin
+        "c": (103, 232, 249, 255),   # Spiral energy cyan spark
+        "m": (148, 163, 184, 255),   # Silver-steel ear vents
+        "M": (71, 85, 105, 255),     # Dark steel vent shadow
+    }
+
+    rows = [
+        "................................",
+        "...............OO...............",
+        "..............OYYO..............",
+        "..............ObyO..............",
+        ".............OYYYYO.............",
+        ".............ObyybO.............",
+        "............OYYyyYYO............",
+        "............ObyyyybO............",
+        "...........OYYYYYYYYO...........",
+        ".........OOObbyyybbbOOO.........",
+        ".......OOffrrrRRRRdddMOO........",
+        "......OfrrrRRROccORRRddMO.......",
+        ".....OfrrrRRRRRRRRRRRdddO.......",
+        "....OOfrrrRRRRRRRRRRRdddOO......",
+        ".OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.",
+        "OvvssvvvVVvvvvOOVvvvVVvvvssvvvO.",
+        ".OOvvvsvvVVvvvOOvvvVVvvsvvvvOO..",
+        "...OOvvvVVvvvOOOOvvvVVvvvOOO....",
+        "....OOvvvVVvvORROvvVVvvvOO......",
+        ".....OOvVVvvORRRROvvVVvOO.......",
+        "......OOVVOORRRRRROOVVOO........",
+        "....OfrOOOOrrRRRRrrOOOOrdOO.....",
+        "....OfrrRRRRRRrrrRRRRRRddMO.....",
+        ".....OfrrRRRRRRRRRRRRRRddO......",
+        ".....OfrrRROsssssssORRRddO......",
+        ".....OfrrRROsMMMMMsORRRddO......",
+        "......OrrrRROOOOOOORRRddO.......",
+        ".......OrrrrRRRRRRRRdddO........",
+        ".......OObbbOORRRROObbbO........",
+        "........OObbbOOOOObbbOO.........",
+        "..........OOO.....OOO...........",
+        "................................",
+    ]
+    # Crisp 7-wide toothy grin with neat center smile line & symmetric boots
+    rows[24] = ".....OfrrRROsssssssORRRddO......"
+    rows[25] = ".....OfrrRROsssssssORRRddO......"
+    rows[28] = ".......OObbbOORRRROObbbO........"
+    return _render_grid(rows, palette, out_path)
+
+
 def run_craft_gallery(repo_root: Path, contact_sheet: Path | None) -> None:
     gallery_dir = repo_root / "assets/avatars/gallery"
     for label, fn in (
@@ -523,6 +584,10 @@ def run_craft_gallery(repo_root: Path, contact_sheet: Path | None) -> None:
         dest = gallery_dir / f"{label}.png"
         fn(dest)
         print(f"Crafted hand-authored 32x32 sprite -> {dest.relative_to(repo_root)}")
+
+    blazing_dest = repo_root / "assets/avatars/blazing-rust.png"
+    craft_blazing_rust(blazing_dest)
+    print(f"Crafted hand-authored 32x32 sprite -> {blazing_dest.relative_to(repo_root)}")
 
     if contact_sheet is not None:
         all_pngs = sorted((repo_root / "assets/avatars").rglob("*.png"))
