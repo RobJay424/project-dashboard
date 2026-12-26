@@ -61,8 +61,10 @@ One JSON file lives per project under `data/projects/`:
 
 ### Choosing a 32×32 Pixel Avatar (9-Sprite Pack)
 
-- Currently in use: `assets/avatars/project-dashboard.png`, `assets/avatars/pixel-html-game.png`, `assets/avatars/shutterbug-website.png`
+- Currently in use: `assets/avatars/project-dashboard.png`
 - Ready in gallery:
+  - `assets/avatars/gallery/slime-knight.png`
+  - `assets/avatars/gallery/retro-camera.png`
   - `assets/avatars/gallery/wizard-cat.png`
   - `assets/avatars/gallery/rocket-pup.png`
   - `assets/avatars/gallery/shield-pal.png`
