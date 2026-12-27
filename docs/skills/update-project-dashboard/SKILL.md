@@ -61,7 +61,7 @@ One JSON file lives per project under `data/projects/`:
 
 ### Choosing a 32×32 Pixel Avatar (10-Sprite Pack)
 
-- Currently in use: `assets/avatars/project-dashboard.png`, `assets/avatars/blazing-rust.png`
+- Currently in use: `assets/avatars/project-dashboard.png`, `assets/avatars/drill-haven.png`
 - Ready in gallery:
   - `assets/avatars/gallery/slime-knight.png`
   - `assets/avatars/gallery/retro-camera.png`
@@ -77,9 +77,13 @@ To add a brand-new 32×32 transparent avatar from a sprite image:
 python3 scripts/pixelize_avatars.py --input /path/to/raw.png --output assets/avatars/<slug>.png
 ```
 
-## 3. Rebuild Artifacts
+## 3. Sync GitHub Commits & Rebuild Artifacts
 
 ```bash
+# Optional: pull new commits & discover new public repos automatically
+python3 scripts/sync_github.py --always-build
+
+# Or rebuild directly after editing JSON manually
 python3 scripts/build.py
 ```
 

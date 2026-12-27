@@ -1801,17 +1801,18 @@ html[data-theme="light"] .briefing-block h3 {
   .stat-chips,
   .command-bar {
     justify-content: flex-start;
+    gap: 6px;
   }
 
   .command-bar .btn {
-    padding: 7px 9px;
-    font-size: 0.77rem;
-    gap: 5px;
+    padding: 6px 8px;
+    font-size: 0.74rem;
+    gap: 4px;
   }
 
   .command-bar .btn-icon-only {
-    width: 34px;
-    padding: 6px;
+    width: 32px;
+    padding: 5px;
   }
 
   .eyebrow {
@@ -1860,5 +1861,65 @@ html[data-theme="light"] .briefing-block h3 {
 
   .activity-date {
     margin-left: 0;
+  }
+}
+
+/* ==========================================================================
+   Live GitHub Sync Indicators (v1.6)
+   ========================================================================== */
+
+.last-updated-row {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.gh-sync-status {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--emerald-soft);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: var(--emerald);
+}
+
+.gh-sync-status[hidden] {
+  display: none;
+}
+
+.gh-sync-status.is-error {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+  color: var(--amber);
+}
+
+.live-badge {
+  font-size: 0.52rem;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--emerald-soft);
+  border: 1px solid rgba(52, 211, 153, 0.6);
+  color: var(--emerald);
+  vertical-align: middle;
+}
+
+.btn.is-syncing .btn-icon {
+  display: inline-block;
+  animation: sync-spin 0.9s linear infinite;
+}
+
+@keyframes sync-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 720px) {
+  .last-updated-row {
+    justify-content: flex-start;
   }
 }

@@ -1,0 +1,12 @@
+{
+  "owner": "RobJay424",
+  "ignore_repos": [
+    "RobJay424/GAME",
+    "RobJay424/ShutterBug-Website"
+  ],
+  "auto_discover_public": true,
+  "repo_map": {
+    "RobJay424/DrillHaven": "drill-haven",
+    "RobJay424/project-dashboard": "project-dashboard"
+  }
+}

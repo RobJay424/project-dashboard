@@ -573,6 +573,9 @@ def craft_blazing_rust(out_path: Path) -> Image.Image:
     return _render_grid(rows, palette, out_path)
 
 
+craft_drill_haven = craft_blazing_rust
+
+
 def run_craft_gallery(repo_root: Path, contact_sheet: Path | None) -> None:
     gallery_dir = repo_root / "assets/avatars/gallery"
     for label, fn in (
@@ -585,9 +588,9 @@ def run_craft_gallery(repo_root: Path, contact_sheet: Path | None) -> None:
         fn(dest)
         print(f"Crafted hand-authored 32x32 sprite -> {dest.relative_to(repo_root)}")
 
-    blazing_dest = repo_root / "assets/avatars/blazing-rust.png"
-    craft_blazing_rust(blazing_dest)
-    print(f"Crafted hand-authored 32x32 sprite -> {blazing_dest.relative_to(repo_root)}")
+    drill_dest = repo_root / "assets/avatars/drill-haven.png"
+    craft_drill_haven(drill_dest)
+    print(f"Crafted hand-authored 32x32 sprite -> {drill_dest.relative_to(repo_root)}")
 
     if contact_sheet is not None:
         all_pngs = sorted((repo_root / "assets/avatars").rglob("*.png"))

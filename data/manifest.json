@@ -1,10 +1,10 @@
 {
-  "schema_version": "1.5",
+  "schema_version": "1.6",
   "title": "Antigravity Project Dashboard",
   "dashboard_url": "https://robjay424.github.io/project-dashboard/",
   "briefing_url": "https://robjay424.github.io/project-dashboard/briefing.md",
   "repo_url": "https://github.com/RobJay424/project-dashboard",
-  "generated_at": "2026-12-26T22:33:09Z",
+  "generated_at": "2026-12-27T23:39:33Z",
   "counts": {
     "total": 2,
     "pending_on_me": 2,
@@ -20,6 +20,8 @@
       "tagline": "32-bit pixel hub & Gemini morning briefing bridge",
       "avatar": "assets/avatars/project-dashboard.png",
       "accent": "#8b5cf6",
+      "github_repo": "RobJay424/project-dashboard",
+      "last_synced_sha": "25e2fff",
       "status": "pending_on_me",
       "status_label": "Pending on Me",
       "progress": 95,
@@ -33,9 +35,9 @@
         "action_needed": "Add your active Antigravity projects and paste the morning prompt into Gemini",
         "since": "2026-12-25",
         "priority": "high",
-        "days_pending": 1
+        "days_pending": 2
       },
-      "summary": "GitHub Pages dashboard, 9-sprite 32-bit avatar pack, New Quest builder, Activity Log view, and synced Google Doc bridge are live and ready for your projects.",
+      "summary": "GitHub Pages dashboard with live GitHub commit syncing, 10-sprite 32-bit avatar pack, New Quest builder, Activity Log view, and synced Google Doc bridge.",
       "links": [
         {
           "label": "GitHub Repo",
@@ -48,9 +50,49 @@
       ],
       "history": [
         {
+          "date": "2026-12-27",
+          "title": "Added live GitHub commit sync (v1.6)",
+          "note": "Added real-time browser GitHub commit hydration (\u21bb Sync GitHub button) and scripts/sync_github.py with automatic repo discovery."
+        },
+        {
+          "date": "2026-12-26",
+          "title": "chore: link public RobJay424/DrillHaven repo to blazing-rust entry (#6) (25e2fff)",
+          "note": "Commit by RobJay424 on RobJay424/project-dashboard."
+        },
+        {
+          "date": "2026-12-26",
+          "title": "feat: add Gurren Lagann \u2014 Blazing Rust with custom 32-bit mecha mascot (#5) (78bc076)",
+          "note": "Commit by RobJay424 on RobJay424/project-dashboard."
+        },
+        {
+          "date": "2026-12-26",
+          "title": "chore: remove GAME and Shutter Bug Website from dashboard (#4) (a40b969)",
+          "note": "Commit by RobJay424 on RobJay424/project-dashboard."
+        },
+        {
+          "date": "2026-12-26",
+          "title": "feat: upgrade Antigravity Project Dashboard to v1.5 (#3) (00f6d7d)",
+          "note": "Commit by RobJay424 on RobJay424/project-dashboard."
+        },
+        {
+          "date": "2026-12-26",
+          "title": "docs: add update-project-dashboard SKILL.md (#2) (0c10f83)",
+          "note": "Commit by RobJay424 on RobJay424/project-dashboard."
+        },
+        {
           "date": "2026-12-26",
           "title": "Upgraded to v1.5",
           "note": "Added live browser pending-day counts, clickable stat chips, dynamic favicon badge, New Quest builder, Activity Log view, Morning Briefing modal, pixel progress bars, tags, deep links, keyboard shortcuts, optional chiptune SFX, and 3 new pixel sprites."
+        },
+        {
+          "date": "2026-12-25",
+          "title": "feat: launch Antigravity 32-bit pixel project dashboard (#1) (8819340)",
+          "note": "Commit by RobJay424 on RobJay424/project-dashboard."
+        },
+        {
+          "date": "2026-12-25",
+          "title": "Initial commit (3d5af56)",
+          "note": "Commit by RobJay424 on RobJay424/project-dashboard."
         },
         {
           "date": "2026-12-25",
@@ -58,15 +100,17 @@
           "note": "Created retro-modern 32-bit pixel dashboard, 6 custom avatars, build pipeline, Google Doc sync helper, and reusable update-project-dashboard skill."
         }
       ],
-      "updated_at": "2026-12-26T01:02:00Z",
+      "updated_at": "2026-12-26T22:34:41Z",
       "updated_date": "2026-12-26"
     },
     {
-      "id": "blazing-rust",
-      "name": "DRILLHAVEN (Blazing Rust)",
+      "id": "drill-haven",
+      "name": "Drill Haven",
       "tagline": "Gurren Lagann-inspired UE5 pocket-mech brawler & cozy scrap-haven builder",
-      "avatar": "assets/avatars/blazing-rust.png",
+      "avatar": "assets/avatars/drill-haven.png",
       "accent": "#ef4444",
+      "github_repo": "RobJay424/DrillHaven",
+      "last_synced_sha": "4f7b392",
       "status": "pending_on_me",
       "status_label": "Pending on Me",
       "progress": 15,
@@ -75,14 +119,15 @@
         "cpp",
         "game",
         "mecha",
-        "drillhaven"
+        "drill-haven",
+        "blazing-rust"
       ],
       "pending_on_me": {
         "is_pending": true,
-        "action_needed": "Pull RobJay424/DrillHaven into local UE 5.9 project, update DrillHaven.Build.cs, build DrillHavenEditor, and configure Asset Manager (README_SETUP.md)",
+        "action_needed": "Push your latest local/Antigravity Drill Haven commits to RobJay424/DrillHaven (GitHub currently only has initial commit 4f7b392) and complete Milestone 0 UE 5.9 setup",
         "since": "2026-12-26",
         "priority": "high",
-        "days_pending": 0
+        "days_pending": 1
       },
       "summary": "Third-person pocket-mech action-brawler and cozy scrap-haven settlement builder in UE5 (Blueprints-first + C++ foundation). Milestone 0 C++ starter pack (Core, Data, Haven, Combat), GDD, UE5 roadmap, and concept art lookbook are pushed on GitHub.",
       "links": [
@@ -105,9 +150,9 @@
       ],
       "history": [
         {
-          "date": "2026-12-26",
-          "title": "Linked public DrillHaven repo to dashboard",
-          "note": "Connected RobJay424/DrillHaven (public) with Milestone 0 setup checklist, GDD, UE5 architecture roadmap, and concept art lookbook links."
+          "date": "2026-12-27",
+          "title": "Promoted to Drill Haven & enabled live GitHub sync",
+          "note": "Renamed dashboard card from Blazing Rust to Drill Haven (RobJay424/DrillHaven) and added automatic live GitHub commit syncing."
         },
         {
           "date": "2026-12-26",
@@ -116,15 +161,95 @@
         },
         {
           "date": "2026-12-25",
-          "title": "Project started",
-          "note": "Kicked off the Gurren Lagann-inspired Blazing Rust / DRILLHAVEN game project in Antigravity."
+          "title": "Project started (originally Blazing Rust)",
+          "note": "Kicked off the Gurren Lagann-inspired Blazing Rust / Drill Haven game project in Antigravity."
         }
       ],
-      "updated_at": "2026-12-26T22:29:00Z",
+      "updated_at": "2026-12-26T13:18:36Z",
       "updated_date": "2026-12-26"
     }
   ],
   "activity_log": [
+    {
+      "date": "2026-12-27",
+      "title": "Added live GitHub commit sync (v1.6)",
+      "note": "Added real-time browser GitHub commit hydration (\u21bb Sync GitHub button) and scripts/sync_github.py with automatic repo discovery.",
+      "project_id": "project-dashboard",
+      "project_name": "Project Dashboard",
+      "project_avatar": "assets/avatars/project-dashboard.png",
+      "project_accent": "#8b5cf6",
+      "project_status": "pending_on_me"
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Promoted to Drill Haven & enabled live GitHub sync",
+      "note": "Renamed dashboard card from Blazing Rust to Drill Haven (RobJay424/DrillHaven) and added automatic live GitHub commit syncing.",
+      "project_id": "drill-haven",
+      "project_name": "Drill Haven",
+      "project_avatar": "assets/avatars/drill-haven.png",
+      "project_accent": "#ef4444",
+      "project_status": "pending_on_me"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "chore: link public RobJay424/DrillHaven repo to blazing-rust entry (#6) (25e2fff)",
+      "note": "Commit by RobJay424 on RobJay424/project-dashboard.",
+      "project_id": "project-dashboard",
+      "project_name": "Project Dashboard",
+      "project_avatar": "assets/avatars/project-dashboard.png",
+      "project_accent": "#8b5cf6",
+      "project_status": "pending_on_me"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Milestone 0 C++ starter pack pushed (4f7b392)",
+      "note": "Initial commit with Core (DrillHavenTags, SpiralSaveGame, HavenManagerSubsystem), Data (5 PrimaryDataAssets), Haven (HavenGridSubsystem), Combat (SpiralComponent, HealthPostureComponent), GDD, and lookbook.",
+      "project_id": "drill-haven",
+      "project_name": "Drill Haven",
+      "project_avatar": "assets/avatars/drill-haven.png",
+      "project_accent": "#ef4444",
+      "project_status": "pending_on_me"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "feat: add Gurren Lagann \u2014 Blazing Rust with custom 32-bit mecha mascot (#5) (78bc076)",
+      "note": "Commit by RobJay424 on RobJay424/project-dashboard.",
+      "project_id": "project-dashboard",
+      "project_name": "Project Dashboard",
+      "project_avatar": "assets/avatars/project-dashboard.png",
+      "project_accent": "#8b5cf6",
+      "project_status": "pending_on_me"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "chore: remove GAME and Shutter Bug Website from dashboard (#4) (a40b969)",
+      "note": "Commit by RobJay424 on RobJay424/project-dashboard.",
+      "project_id": "project-dashboard",
+      "project_name": "Project Dashboard",
+      "project_avatar": "assets/avatars/project-dashboard.png",
+      "project_accent": "#8b5cf6",
+      "project_status": "pending_on_me"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "feat: upgrade Antigravity Project Dashboard to v1.5 (#3) (00f6d7d)",
+      "note": "Commit by RobJay424 on RobJay424/project-dashboard.",
+      "project_id": "project-dashboard",
+      "project_name": "Project Dashboard",
+      "project_avatar": "assets/avatars/project-dashboard.png",
+      "project_accent": "#8b5cf6",
+      "project_status": "pending_on_me"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "docs: add update-project-dashboard SKILL.md (#2) (0c10f83)",
+      "note": "Commit by RobJay424 on RobJay424/project-dashboard.",
+      "project_id": "project-dashboard",
+      "project_name": "Project Dashboard",
+      "project_avatar": "assets/avatars/project-dashboard.png",
+      "project_accent": "#8b5cf6",
+      "project_status": "pending_on_me"
+    },
     {
       "date": "2026-12-26",
       "title": "Upgraded to v1.5",
@@ -136,23 +261,33 @@
       "project_status": "pending_on_me"
     },
     {
-      "date": "2026-12-26",
-      "title": "Linked public DrillHaven repo to dashboard",
-      "note": "Connected RobJay424/DrillHaven (public) with Milestone 0 setup checklist, GDD, UE5 architecture roadmap, and concept art lookbook links.",
-      "project_id": "blazing-rust",
-      "project_name": "DRILLHAVEN (Blazing Rust)",
-      "project_avatar": "assets/avatars/blazing-rust.png",
+      "date": "2026-12-25",
+      "title": "Project started (originally Blazing Rust)",
+      "note": "Kicked off the Gurren Lagann-inspired Blazing Rust / Drill Haven game project in Antigravity.",
+      "project_id": "drill-haven",
+      "project_name": "Drill Haven",
+      "project_avatar": "assets/avatars/drill-haven.png",
       "project_accent": "#ef4444",
       "project_status": "pending_on_me"
     },
     {
-      "date": "2026-12-26",
-      "title": "Milestone 0 C++ starter pack pushed (4f7b392)",
-      "note": "Initial commit with Core (DrillHavenTags, SpiralSaveGame, HavenManagerSubsystem), Data (5 PrimaryDataAssets), Haven (HavenGridSubsystem), Combat (SpiralComponent, HealthPostureComponent), GDD, and lookbook.",
-      "project_id": "blazing-rust",
-      "project_name": "DRILLHAVEN (Blazing Rust)",
-      "project_avatar": "assets/avatars/blazing-rust.png",
-      "project_accent": "#ef4444",
+      "date": "2026-12-25",
+      "title": "feat: launch Antigravity 32-bit pixel project dashboard (#1) (8819340)",
+      "note": "Commit by RobJay424 on RobJay424/project-dashboard.",
+      "project_id": "project-dashboard",
+      "project_name": "Project Dashboard",
+      "project_avatar": "assets/avatars/project-dashboard.png",
+      "project_accent": "#8b5cf6",
+      "project_status": "pending_on_me"
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Initial commit (3d5af56)",
+      "note": "Commit by RobJay424 on RobJay424/project-dashboard.",
+      "project_id": "project-dashboard",
+      "project_name": "Project Dashboard",
+      "project_avatar": "assets/avatars/project-dashboard.png",
+      "project_accent": "#8b5cf6",
       "project_status": "pending_on_me"
     },
     {
@@ -164,27 +299,17 @@
       "project_avatar": "assets/avatars/project-dashboard.png",
       "project_accent": "#8b5cf6",
       "project_status": "pending_on_me"
-    },
-    {
-      "date": "2026-12-25",
-      "title": "Project started",
-      "note": "Kicked off the Gurren Lagann-inspired Blazing Rust / DRILLHAVEN game project in Antigravity.",
-      "project_id": "blazing-rust",
-      "project_name": "DRILLHAVEN (Blazing Rust)",
-      "project_avatar": "assets/avatars/blazing-rust.png",
-      "project_accent": "#ef4444",
-      "project_status": "pending_on_me"
     }
   ],
   "avatar_gallery": [
     {
-      "id": "blazing-rust",
-      "name": "Blazing Rust",
-      "path": "assets/avatars/blazing-rust.png",
+      "id": "drill-haven",
+      "name": "Drill Haven",
+      "path": "assets/avatars/drill-haven.png",
       "category": "active",
       "in_use": true,
       "used_by": [
-        "DRILLHAVEN (Blazing Rust)"
+        "Drill Haven"
       ]
     },
     {
