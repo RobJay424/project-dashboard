@@ -4,16 +4,21 @@
   "tagline": "32-bit pixel hub & Gemini morning briefing bridge",
   "avatar": "assets/avatars/project-dashboard.png",
   "accent": "#8b5cf6",
+  "github_repo": "RobJay424/project-dashboard",
   "status": "pending_on_me",
   "progress": 95,
-  "tags": ["dashboard", "github-pages", "gemini"],
+  "tags": [
+    "dashboard",
+    "github-pages",
+    "gemini"
+  ],
   "pending_on_me": {
     "is_pending": true,
     "action_needed": "Add your active Antigravity projects and paste the morning prompt into Gemini",
     "since": "2026-12-25",
     "priority": "high"
   },
-  "summary": "GitHub Pages dashboard, 9-sprite 32-bit avatar pack, New Quest builder, Activity Log view, and synced Google Doc bridge are live and ready for your projects.",
+  "summary": "GitHub Pages dashboard with live GitHub commit syncing, 10-sprite 32-bit avatar pack, New Quest builder, Activity Log view, and synced Google Doc bridge.",
   "links": [
     {
       "label": "GitHub Repo",
@@ -27,6 +32,46 @@
   "history": [
     {
       "date": "2026-12-26",
+      "title": "chore: link public RobJay424/DrillHaven repo to blazing-rust entry (#6) (25e2fff)",
+      "note": "Commit by RobJay424 on RobJay424/project-dashboard."
+    },
+    {
+      "date": "2026-12-26",
+      "title": "feat: add Gurren Lagann \u2014 Blazing Rust with custom 32-bit mecha mascot (#5) (78bc076)",
+      "note": "Commit by RobJay424 on RobJay424/project-dashboard."
+    },
+    {
+      "date": "2026-12-26",
+      "title": "chore: remove GAME and Shutter Bug Website from dashboard (#4) (a40b969)",
+      "note": "Commit by RobJay424 on RobJay424/project-dashboard."
+    },
+    {
+      "date": "2026-12-26",
+      "title": "feat: upgrade Antigravity Project Dashboard to v1.5 (#3) (00f6d7d)",
+      "note": "Commit by RobJay424 on RobJay424/project-dashboard."
+    },
+    {
+      "date": "2026-12-26",
+      "title": "docs: add update-project-dashboard SKILL.md (#2) (0c10f83)",
+      "note": "Commit by RobJay424 on RobJay424/project-dashboard."
+    },
+    {
+      "date": "2026-12-25",
+      "title": "feat: launch Antigravity 32-bit pixel project dashboard (#1) (8819340)",
+      "note": "Commit by RobJay424 on RobJay424/project-dashboard."
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Initial commit (3d5af56)",
+      "note": "Commit by RobJay424 on RobJay424/project-dashboard."
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Added live GitHub commit sync (v1.6)",
+      "note": "Added real-time browser GitHub commit hydration (\u21bb Sync GitHub button) and scripts/sync_github.py with automatic repo discovery."
+    },
+    {
+      "date": "2026-12-26",
       "title": "Upgraded to v1.5",
       "note": "Added live browser pending-day counts, clickable stat chips, dynamic favicon badge, New Quest builder, Activity Log view, Morning Briefing modal, pixel progress bars, tags, deep links, keyboard shortcuts, optional chiptune SFX, and 3 new pixel sprites."
     },
@@ -36,5 +81,6 @@
       "note": "Created retro-modern 32-bit pixel dashboard, 6 custom avatars, build pipeline, Google Doc sync helper, and reusable update-project-dashboard skill."
     }
   ],
-  "updated_at": "2026-12-26T01:02:00Z"
+  "updated_at": "2026-12-26T22:34:41Z",
+  "last_synced_sha": "25e2fff"
 }

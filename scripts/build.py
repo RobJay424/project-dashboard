@@ -146,12 +146,22 @@ def load_projects(today: date) -> list[dict[str, Any]]:
         history = list(data.get("history") or [])
         history.sort(key=lambda h: str(h.get("date") or ""), reverse=True)
 
+        github_repo = str(data.get("github_repo") or "").strip()
+        if not github_repo:
+            for lk in data.get("links") or []:
+                m = re.match(r"^https?://github\.com/([^/]+/[^/#?]+?)(?:\.git)?/?$", str(lk.get("url") or "").strip())
+                if m:
+                    github_repo = m.group(1)
+                    break
+
         normalized = {
             "id": str(data["id"]),
             "name": str(data["name"]),
             "tagline": str(data.get("tagline") or ""),
             "avatar": str(data["avatar"]),
             "accent": str(data.get("accent") or "#8b5cf6"),
+            "github_repo": github_repo or None,
+            "last_synced_sha": str(data.get("last_synced_sha") or "").strip() or None,
             "status": status,
             "status_label": STATUS_LABELS[status],
             "progress": parse_progress(data.get("progress")),
@@ -365,7 +375,7 @@ def main() -> None:
     activity_log = build_activity_log(projects)
 
     manifest: dict[str, Any] = {
-        "schema_version": "1.5",
+        "schema_version": "1.6",
         "title": "Antigravity Project Dashboard",
         "dashboard_url": DASHBOARD_URL,
         "briefing_url": BRIEFING_URL,

@@ -59,6 +59,9 @@ Valid statuses: `pending_on_me`, `active`, `blocked`, `paused`, `done`. `progres
 ### Commands
 
 ```bash
+# Sync new commits & auto-discover new public GitHub repos (+ optionally update Google Doc)
+python3 scripts/sync_github.py --sync-gdoc
+
 # Rebuild manifest.json, briefing.md, and inline index.html snapshot
 python3 scripts/build.py
 

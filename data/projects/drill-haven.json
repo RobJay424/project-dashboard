@@ -1,15 +1,17 @@
 {
-  "id": "blazing-rust",
-  "name": "DRILLHAVEN (Blazing Rust)",
+  "id": "drill-haven",
+  "name": "Drill Haven",
   "tagline": "Gurren Lagann-inspired UE5 pocket-mech brawler & cozy scrap-haven builder",
-  "avatar": "assets/avatars/blazing-rust.png",
+  "avatar": "assets/avatars/drill-haven.png",
   "accent": "#ef4444",
+  "github_repo": "RobJay424/DrillHaven",
+  "last_synced_sha": "4f7b392",
   "status": "pending_on_me",
   "progress": 15,
-  "tags": ["ue5", "cpp", "game", "mecha", "drillhaven"],
+  "tags": ["ue5", "cpp", "game", "mecha", "drill-haven", "blazing-rust"],
   "pending_on_me": {
     "is_pending": true,
-    "action_needed": "Pull RobJay424/DrillHaven into local UE 5.9 project, update DrillHaven.Build.cs, build DrillHavenEditor, and configure Asset Manager (README_SETUP.md)",
+    "action_needed": "Push your latest local/Antigravity Drill Haven commits to RobJay424/DrillHaven (GitHub currently only has initial commit 4f7b392) and complete Milestone 0 UE 5.9 setup",
     "since": "2026-12-26",
     "priority": "high"
   },
@@ -34,9 +36,9 @@
   ],
   "history": [
     {
-      "date": "2026-12-26",
-      "title": "Linked public DrillHaven repo to dashboard",
-      "note": "Connected RobJay424/DrillHaven (public) with Milestone 0 setup checklist, GDD, UE5 architecture roadmap, and concept art lookbook links."
+      "date": "2026-12-27",
+      "title": "Promoted to Drill Haven & enabled live GitHub sync",
+      "note": "Renamed dashboard card from Blazing Rust to Drill Haven (RobJay424/DrillHaven) and added automatic live GitHub commit syncing."
     },
     {
       "date": "2026-12-26",
@@ -45,9 +47,9 @@
     },
     {
       "date": "2026-12-25",
-      "title": "Project started",
-      "note": "Kicked off the Gurren Lagann-inspired Blazing Rust / DRILLHAVEN game project in Antigravity."
+      "title": "Project started (originally Blazing Rust)",
+      "note": "Kicked off the Gurren Lagann-inspired Blazing Rust / Drill Haven game project in Antigravity."
     }
   ],
-  "updated_at": "2026-12-26T22:29:00Z"
+  "updated_at": "2026-12-26T13:18:36Z"
 }

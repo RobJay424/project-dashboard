@@ -63,6 +63,8 @@
     newQuestBtn: document.getElementById("new-quest-btn"),
     briefingBtn: document.getElementById("briefing-btn"),
     copyGeminiBtn: document.getElementById("copy-gemini-btn"),
+    syncGithubBtn: document.getElementById("sync-github-btn"),
+    githubSyncStatus: document.getElementById("github-sync-status"),
     spriteBoxBtn: document.getElementById("sprite-box-btn"),
     sfxToggle: document.getElementById("sfx-toggle"),
     sfxIcon: document.getElementById("sfx-icon"),
@@ -754,6 +756,7 @@
               el("li", { className: "timeline-item" }, [
                 el("div", { className: "timeline-top" }, [
                   el("span", { className: "timeline-date", textContent: h.date }),
+                  h._live ? el("span", { className: "live-badge pixel-font", textContent: "LIVE" }) : null,
                   el("span", { className: "timeline-title", textContent: h.title }),
                 ]),
                 h.note ? el("p", { className: "timeline-note", textContent: h.note }) : null,
@@ -875,7 +878,11 @@
               el("span", { className: "activity-project", textContent: ev.project_name }),
               el("span", { className: "activity-date", textContent: ev.date }),
             ]),
-            el("p", { className: "activity-title", textContent: ev.title }),
+            el("p", { className: "activity-title" }, [
+              ev._live ? el("span", { className: "live-badge pixel-font", textContent: "LIVE" }) : null,
+              ev._live ? document.createTextNode(" ") : null,
+              document.createTextNode(ev.title),
+            ]),
             ev.note ? el("p", { className: "activity-note", textContent: ev.note }) : null,
           ]),
         ]
@@ -1186,6 +1193,7 @@
     els.briefingBtn.addEventListener("click", openBriefingModal);
     els.spriteBoxBtn.addEventListener("click", openSpriteModal);
     els.copyGeminiBtn.addEventListener("click", () => copyText(GEMINI_PROMPT, "Gemini morning prompt copied!"));
+    els.syncGithubBtn.addEventListener("click", () => syncLiveGitHub(true));
     els.copyGeminiModalBtn.addEventListener("click", () => copyText(GEMINI_PROMPT, "Gemini morning prompt copied!"));
     els.copyBriefingTextBtn.addEventListener("click", () => copyText(buildBriefingPlainText(), "Morning briefing copied!"));
     els.sfxToggle.addEventListener("click", toggleSfx);
@@ -1324,6 +1332,174 @@
     throw new Error("Could not load data/manifest.json or inline snapshot.");
   }
 
+  function inferGithubRepo(project) {
+    if (project.github_repo && /^[^/\s]+\/[^/\s]+$/.test(project.github_repo)) {
+      return project.github_repo;
+    }
+    for (const lk of project.links || []) {
+      const m = String(lk.url || "").trim().match(/^https?:\/\/github\.com\/([^/]+\/[^/#?]+?)(?:\.git)?\/?$/i);
+      if (m) return m[1];
+    }
+    return null;
+  }
+
+  function historyContainsSha(history, sha7) {
+    const low = String(sha7 || "").toLowerCase();
+    if (!low) return false;
+    return (history || []).some((h) => `${h.title || ""} ${h.note || ""}`.toLowerCase().includes(low));
+  }
+
+  async function fetchRepoCommitsLive(fullRepo, forceRefresh) {
+    const cacheKey = `ag-gh-cache-v1:${fullRepo}`;
+    const ttlMs = 5 * 60 * 1000;
+    if (!forceRefresh) {
+      try {
+        const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
+        if (cached && Date.now() - cached.ts < ttlMs && Array.isArray(cached.commits)) {
+          return cached.commits;
+        }
+      } catch {}
+    }
+    const resp = await fetch(`https://api.github.com/repos/${fullRepo}/commits?per_page=8`, {
+      headers: { Accept: "application/vnd.github+json" },
+      cache: "no-store",
+    });
+    if (!resp.ok) return null;
+    const commits = await resp.json();
+    if (!Array.isArray(commits)) return null;
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), commits }));
+    } catch {}
+    return commits;
+  }
+
+  function setSyncStatus(text, isError) {
+    if (!els.githubSyncStatus) return;
+    if (!text) {
+      els.githubSyncStatus.hidden = true;
+      return;
+    }
+    els.githubSyncStatus.textContent = text;
+    els.githubSyncStatus.classList.toggle("is-error", Boolean(isError));
+    els.githubSyncStatus.hidden = false;
+  }
+
+  async function syncLiveGitHub(forceRefresh) {
+    if (!state.manifest || !Array.isArray(state.manifest.projects)) return;
+    if (els.syncGithubBtn) {
+      els.syncGithubBtn.classList.add("is-syncing");
+      els.syncGithubBtn.disabled = true;
+    }
+
+    let addedTotal = 0;
+    let checkedRepos = 0;
+    let hadError = false;
+
+    try {
+      const results = await Promise.all(
+        state.manifest.projects.map(async (p) => {
+          const repo = inferGithubRepo(p);
+          if (!repo) return { p, repo: null, commits: null };
+          checkedRepos += 1;
+          try {
+            const commits = await fetchRepoCommitsLive(repo, forceRefresh);
+            return { p, repo, commits };
+          } catch {
+            hadError = true;
+            return { p, repo, commits: null };
+          }
+        })
+      );
+
+      if (!Array.isArray(state.manifest.activity_log)) {
+        state.manifest.activity_log = [];
+      }
+
+      results.forEach(({ p, repo, commits }) => {
+        if (!repo || !Array.isArray(commits) || commits.length === 0) return;
+        const baselineIso = String(p.updated_at || "");
+        const baselineMs = baselineIso ? Date.parse(baselineIso) : 0;
+        const history = Array.isArray(p.history) ? p.history : [];
+        const newEntries = [];
+        let newestIso = baselineIso;
+        let newestMs = Number.isNaN(baselineMs) ? 0 : baselineMs;
+
+        commits.forEach((c) => {
+          const sha7 = String(c.sha || "").slice(0, 7);
+          const dateIso = String((c.commit && c.commit.author && c.commit.author.date) || "");
+          const commitMs = dateIso ? Date.parse(dateIso) : 0;
+          if (!sha7 || historyContainsSha(history, sha7)) return;
+          if (baselineMs && !Number.isNaN(commitMs) && commitMs <= baselineMs) return;
+
+          const author = (c.commit && c.commit.author && c.commit.author.name) || (c.author && c.author.login) || "GitHub";
+          const subject = String((c.commit && c.commit.message) || "Commit").trim().split(/\r?\n/)[0].slice(0, 90);
+          const entry = {
+            date: dateIso.slice(0, 10) || todayLocalIso(),
+            title: subject.includes(sha7) ? subject : `${subject} (${sha7})`,
+            note: `Commit by ${author} on ${repo}.`,
+            _live: true,
+          };
+          newEntries.push(entry);
+          if (!Number.isNaN(commitMs) && commitMs > newestMs) {
+            newestMs = commitMs;
+            newestIso = dateIso;
+          }
+        });
+
+        if (newEntries.length > 0) {
+          p.history = [...newEntries, ...history].slice(0, 20);
+          p.updated_at = newestIso;
+          p.updated_date = newestIso.slice(0, 10);
+          addedTotal += newEntries.length;
+
+          newEntries.forEach((e) => {
+            state.manifest.activity_log.unshift({
+              date: e.date,
+              title: e.title,
+              note: e.note,
+              project_id: p.id,
+              project_name: p.name,
+              project_avatar: p.avatar,
+              project_accent: p.accent,
+              project_status: p.status,
+              _live: true,
+            });
+          });
+        }
+      });
+
+      if (addedTotal > 0) {
+        state.manifest.activity_log.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+        renderHeader();
+        renderSpotlight();
+        if (state.view === "cards") renderProjectsGrid();
+        else renderActivityLog();
+        setSyncStatus(`Live: +${addedTotal} new commit${addedTotal === 1 ? "" : "s"}`, false);
+        if (forceRefresh) {
+          playChime("copy");
+          showToast(`Synced GitHub: +${addedTotal} new commit${addedTotal === 1 ? "" : "s"}!`);
+        }
+      } else if (hadError && checkedRepos > 0) {
+        setSyncStatus("GitHub sync paused (offline/limit)", true);
+        if (forceRefresh) showToast("Could not reach GitHub API right now.");
+      } else if (checkedRepos > 0) {
+        setSyncStatus("GitHub live · up to date", false);
+        if (forceRefresh) {
+          playChime("click");
+          showToast("GitHub up to date — no newer commits found.");
+        }
+      }
+    } catch {
+      setSyncStatus("GitHub sync unavailable", true);
+      if (forceRefresh) showToast("GitHub sync unavailable right now.");
+    } finally {
+      if (els.syncGithubBtn) {
+        els.syncGithubBtn.classList.remove("is-syncing");
+        els.syncGithubBtn.disabled = false;
+      }
+    }
+  }
+
   async function init() {
     try {
       state.sfxEnabled = localStorage.getItem("ag-dashboard-sfx") === "on";
@@ -1339,6 +1515,7 @@
       renderFilterPills();
       renderProjectsGrid();
       checkDeepLinkHash();
+      syncLiveGitHub(false);
     } catch (err) {
       els.projectsGrid.innerHTML = "";
       els.projectsGrid.appendChild(
